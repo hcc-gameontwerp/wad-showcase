@@ -8,6 +8,9 @@ on:
   push:
     tags: [ "v*" ]
 
+permissions:
+  contents: write
+
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -26,7 +29,7 @@ jobs:
         run: util/build.sh
 
       - name: Upload ./wad-showcase.zip
-        run: gh release create "${{ github.ref }}" ./wad-showcase.zip
+        run: gh release create "${{ github.ref_name }}" ./wad-showcase.zip --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
