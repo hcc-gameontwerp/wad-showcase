@@ -3,6 +3,8 @@
 This repo releases a web-based UZDoom engine.
 Can be used in other GitHub repos to showcase custom Doom levels.
 
+![Build](https://github.com/hcc-gameontwerp/wad-showcase/actions/workflows/release-wad-showcase.yml/badge.svg)
+
 The engine is [uzdoom-wasm](https://github.com/abootnet/uzdoom-wasm)
 with tiny customizations to work around two limitations in the original implementation:
 
@@ -15,7 +17,7 @@ with tiny customizations to work around two limitations in the original implemen
 
 ## How to deploy manually
 
-- Download this repo's [latest release](https://github.com/hcc-gameontwerp/maze-hell/releases/latest).
+- Download this repo's [latest release](https://github.com/hcc-gameontwerp/wad-showcase/releases/latest).
 - Unzip it into your web folder.
 - Add your own assets (HTML pages, PWAD files) to the same folder.
 - Upload the web folder to GitHub Pages (or any other web host).
