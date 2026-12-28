@@ -1,0 +1,45 @@
+# wad-showcase
+
+This repo releases a web-based UZDoom engine.
+Can be used in other GitHub repos to showcase custom Doom levels.
+
+The engine is [uzdoom-wasm](https://github.com/abootnet/uzdoom-wasm)
+with tiny customizations to work around two limitations in the original implementation:
+
+1. A custom PWAD file can be fetched from the web server.
+   Originally, `uzdoom-wasm` only supported PWADs uploaded by the client.
+2. The engine can be hosted on GitHub Pages.
+   Originally, `uzdoom-wasm` demanded the web server
+   to send specific HTTP headers (COOP, COEP),
+   which is not supported by GitHub Pages.
+
+## How to deploy manually
+
+- Download this repo's [latest release](https://github.com/hcc-gameontwerp/maze-hell/releases/latest).
+- Unzip it into your web folder.
+- Add your own assets (HTML pages, PWAD files) to the same folder.
+- Upload the web folder to GitHub Pages (or any other web host).
+
+To let users start the UZDoom engine, provide them with a link to:
+```
+uzdoom.html?iwad=freedoom2.wad&file=MyCustomLevels.wad
+```
+Additional query string parameters are documented
+[here](https://github.com/abootnet/uzdoom-wasm#parameters).
+
+## How to deploy using GitHub Actions
+
+- [Checkout](https://github.com/actions/checkout) your own repo.
+- Create a temporary directory and put your assets there: `cp -r MyAssets/ tmp/`
+- Download: `gh release download -R hcc-gameontwerp/wad-showcase -p "*"`
+- Unzip: `unzip wad-showcase -d tmp`
+- In case you have Markdown assets,
+  [run Jekyll](https://github.com/actions/jekyll-build-pages).
+- [Upload](https://github.com/actions/upload-pages-artifact) and
+  [deploy](https://github.com/actions/deploy-pages) to GitHub Pages.
+
+## Credits, license
+
+License is [GPLv3](LICENSE),
+compatible with the underlying software.
+See [CREDITS.md](CREDITS.md) for details.

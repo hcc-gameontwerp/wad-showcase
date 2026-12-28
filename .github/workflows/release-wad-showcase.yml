@@ -1,0 +1,32 @@
+# This workflow creates a new release of wad-showcase.
+# To trigger it, create and push a tag. Example:
+# git tag -a v1.2.3 -m 'Some reason' && git push origin v1.2.3
+
+name: release-wad-showcase
+
+on:
+  push:
+    tags: [ "v*" ]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v7
+
+      - name: Checkout coi-serviceworker
+        uses: actions/checkout@v7
+        with:
+          repository: gzuidhof/coi-serviceworker
+          path: coi-serviceworker
+
+      - name: Build ./wad-showcase.zip
+        run: util/build.sh
+
+      - name: Upload ./wad-showcase.zip
+        run: gh release create "${{ github.ref }}" ./wad-showcase.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
