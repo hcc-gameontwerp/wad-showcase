@@ -17,7 +17,7 @@ with tiny customizations to work around two limitations in the original implemen
 
 ## How to deploy manually
 
-- Download this repo's [latest release](https://github.com/hcc-gameontwerp/wad-showcase/releases/latest).
+- [Download this repo's latest release](https://github.com/hcc-gameontwerp/wad-showcase/releases/latest/download/wad-showcase.zip).
 - Unzip it into your web folder.
 - Add your own assets (HTML pages, PWAD files) to the same folder.
 - Upload the web folder to GitHub Pages (or any other web host).
@@ -39,6 +39,9 @@ Additional query string parameters are documented
   [run Jekyll](https://github.com/actions/jekyll-build-pages).
 - [Upload](https://github.com/actions/upload-pages-artifact) and
   [deploy](https://github.com/actions/deploy-pages) to GitHub Pages.
+
+For a complete example, see
+[this workflow](https://github.com/hcc-gameontwerp/maze-hell/blob/main/.github/workflows/gh-pages-uzdoom.yml).
 
 ## Credits, license
 
