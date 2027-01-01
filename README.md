@@ -1,7 +1,8 @@
 # wad-showcase
 
-This repo releases a web-based UZDoom engine.
-Can be used in other GitHub repos to showcase custom Doom levels.
+This repo releases a web-based UZDoom engine with FreeDoom assets.
+Can be used in any GitHub repo to showcase custom Doom levels
+and other [Doom mods](https://en.wikipedia.org/wiki/Doom_modding).
 
 ![Build](https://github.com/hcc-gameontwerp/wad-showcase/actions/workflows/release-wad-showcase.yml/badge.svg)
 
